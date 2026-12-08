@@ -51,7 +51,7 @@ const loadClickBuffer = async (options: { context: AudioContext }) => {
     clickBufferPromise = fetch(CLICK_SOUND_PATH)
       .then((response) => response.arrayBuffer())
       .then((arrayBuffer) =>
-        options.context.decodeAudioData(arrayBuffer.slice(0))
+        options.context.decodeAudioData(arrayBuffer.slice(0)),
       )
   }
 
@@ -68,16 +68,22 @@ export const playJjugeulAudio = async (_options: { seed: number }) => {
 
   const buffer = await loadClickBuffer({ context })
   const random = createJjugeulRandom({ seed: _options.seed })
-  const dryLevel = MASTER_GAIN * DRY_GAIN * randomBetween({
-    random,
-    min: 0.82,
-    max: 1,
-  })
-  const wetLevel = MASTER_GAIN * WET_GAIN * randomBetween({
-    random,
-    min: 0.78,
-    max: 1.18,
-  })
+  const dryLevel =
+    MASTER_GAIN *
+    DRY_GAIN *
+    randomBetween({
+      random,
+      min: 0.82,
+      max: 1,
+    })
+  const wetLevel =
+    MASTER_GAIN *
+    WET_GAIN *
+    randomBetween({
+      random,
+      min: 0.78,
+      max: 1.18,
+    })
   const source = new AudioBufferSourceNode(context, { buffer })
   const dryGain = new GainNode(context, { gain: 0 })
   const wetGain = new GainNode(context, { gain: 0 })

@@ -317,7 +317,8 @@ export const Jjugeul = () => {
           <div class="jjugeul__leaderboard-head">
             <strong>BOARD</strong>
             <span>
-              #{getCountryPosition(
+              #
+              {getCountryPosition(
                 jjugeulCountryLeaderboard.value,
                 jjugeulCountryCode.value,
               ) ?? "-"}
