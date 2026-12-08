@@ -16,14 +16,14 @@ letting each player pin favorite students locally.
 
 ## Stack
 
-- `web/`: Preact + Vite + Deno + Playwright + Vitest
+- `web/`: Preact + Vite+ + Playwright + Vitest
 - `server/`: Rust + Axum + Tokio + bincode persistence
 
 ## Local Development
 
 ### Prerequisites
 
-- Deno 2.x
+- Node 24+ and pnpm
 - Rust stable
 
 ### Run
@@ -31,7 +31,8 @@ letting each player pin favorite students locally.
 ```bash
 # terminal 1
 cd web
-deno task dev
+pnpm install
+pnpm dev
 
 # terminal 2
 cd server
@@ -50,8 +51,8 @@ podman compose up --build
 podman compose -f compose.dev.yml up --build
 ```
 
-- `compose.yml` builds with latest Chainguard Deno and Rust images, then runs on a distroless runtime image
-- `compose.dev.yml` uses latest Chainguard dev images, bind-mounts the repo for live web edits, and runs Rust through `cargo watch`
+- `compose.yml` builds with the latest Rust image, then runs on a distroless runtime image
+- `compose.dev.yml` uses Node and Chainguard dev images, bind-mounts the repo for live web edits, and runs Rust through `cargo watch`
 - SELinux bind mounts use `:Z` where host paths are mounted into containers
 
 ## Verification
@@ -59,11 +60,10 @@ podman compose -f compose.dev.yml up --build
 ```bash
 # web
 cd web
-deno fmt --check
-deno lint
-deno task test
-deno task build
-deno task test:e2e
+vp check
+vp test run
+vp run build
+pnpm test:e2e
 
 # server
 cd ..

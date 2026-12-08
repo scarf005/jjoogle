@@ -24,7 +24,8 @@ Use `ops/cloudflared/config.example.yml` as a template and replace:
 
 ```bash
 cd web
-deno task build
+pnpm install
+pnpm build
 
 cd ../server
 cargo run
