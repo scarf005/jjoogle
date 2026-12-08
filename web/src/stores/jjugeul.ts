@@ -45,9 +45,9 @@ const readCookieValue = (key: string) => {
   if (!canUseCookies()) return null
 
   const prefix = `${key}=`
-  const entry = document.cookie.split("; ").find((cookie) =>
-    cookie.startsWith(prefix)
-  )
+  const entry = document.cookie
+    .split("; ")
+    .find((cookie) => cookie.startsWith(prefix))
 
   return entry ? decodeURIComponent(entry.slice(prefix.length)) : null
 }
@@ -55,9 +55,9 @@ const readCookieValue = (key: string) => {
 const writeCookieValue = (key: string, value: string) => {
   if (!canUseCookies()) return
 
-  document.cookie = `${key}=${
-    encodeURIComponent(value)
-  }; path=/; max-age=2592000; samesite=lax`
+  document.cookie = `${key}=${encodeURIComponent(
+    value,
+  )}; path=/; max-age=2592000; samesite=lax`
 }
 
 const readJjugeulSession = () => {
@@ -199,9 +199,11 @@ export const getJjugeulActiveStudent = () => {
   return getJjugeulStudent(jjugeulActiveStudentId.value)
 }
 export const getJjugeulActiveStudentTotal = () => {
-  return jjugeulStudentLeaderboard.value.find((entry) => {
-    return entry.studentId === jjugeulActiveStudentId.value
-  })?.total ?? 0
+  return (
+    jjugeulStudentLeaderboard.value.find((entry) => {
+      return entry.studentId === jjugeulActiveStudentId.value
+    })?.total ?? 0
+  )
 }
 
 export const pressJjugeul = () => {
@@ -287,10 +289,12 @@ export const setJjugeulLeaderboards = (options: {
   jjugeulStudentLeaderboard.value = options.studentEntries
     .map((entry) => {
       const studentId = normalizeJjugeulStudentId(entry.studentId)
-      return studentId === null ? null : {
-        studentId,
-        total: entry.total,
-      }
+      return studentId === null
+        ? null
+        : {
+            studentId,
+            total: entry.total,
+          }
     })
     .filter((entry): entry is JjugeulStudentLeaderboardEntry => entry !== null)
 }
@@ -324,9 +328,9 @@ export const selectJjugeulStudent = (options: { studentId: number }) => {
   writePreferences()
 }
 
-export const toggleJjugeulFavoriteStudent = (
-  options: { studentId: number },
-) => {
+export const toggleJjugeulFavoriteStudent = (options: {
+  studentId: number
+}) => {
   if (!isJjugeulStudentId(options.studentId)) return
 
   const currentFavorites = jjugeulFavoriteStudentIds.value

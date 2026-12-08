@@ -1,7 +1,6 @@
-/// <reference lib="deno.ns" />
 import { defineConfig, devices } from "@playwright/test"
 
-const isCI = Deno.env.get("CI") === "true"
+const isCI = process.env.CI === "true"
 
 export default defineConfig({
   testDir: "./e2e",
@@ -21,8 +20,7 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command:
-      "deno task build && cargo run --manifest-path ../server/Cargo.toml",
+    command: "pnpm build && cargo run --manifest-path ../server/Cargo.toml",
     url: "http://localhost:43127",
     reuseExistingServer: false,
   },

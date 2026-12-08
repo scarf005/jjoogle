@@ -11,4 +11,4 @@
 - Never use round borders or transition animation
 - Use minimal semantic HTML with custom black-and-white svg icon
 - Site UI must be extremely terse with ZERO description
-- Run `deno fmt`, `deno lint`, `deno task test`, `deno task build`, `deno task test:e2e`, and `cargo test` before finishing
+- Run `vp check`, `vp test run`, `vp run build`, `pnpm test:e2e` (in `web/`), and `cargo test` before finishing

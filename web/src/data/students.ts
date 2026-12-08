@@ -64,8 +64,7 @@ export const isJjugeulStudentId = (value: number) => {
 }
 
 export const getJjugeulStudent = (studentId: number) => {
-  return studentsById.get(studentId) ??
-    jjugeulStudents[0]
+  return studentsById.get(studentId) ?? jjugeulStudents[0]
 }
 
 export const getLegacyStudentKey = (studentId: number) => {

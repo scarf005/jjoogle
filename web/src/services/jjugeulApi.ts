@@ -35,7 +35,7 @@ const requestJson = async <T>(options: {
     throw new Error(`request failed: ${response.status}`)
   }
 
-  return await response.json() as T
+  return (await response.json()) as T
 }
 
 export const fetchJjugeulSnapshot = () => {
@@ -55,9 +55,9 @@ export const postJjugeulClicks = (options: { clicks: JjugeulClick[] }) => {
   })
 }
 
-export const sendBeaconJjugeulClicks = (
-  options: { clicks: JjugeulClick[] },
-) => {
+export const sendBeaconJjugeulClicks = (options: {
+  clicks: JjugeulClick[]
+}) => {
   if (
     typeof navigator === "undefined" ||
     typeof navigator.sendBeacon !== "function"

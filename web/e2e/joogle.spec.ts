@@ -9,7 +9,9 @@ test.describe("JOOGLE", () => {
     await expect(page.getByRole("button", { name: /board/i })).toBeVisible()
   })
 
-  test("increments only once while holding then increments again on next press", async ({ page }) => {
+  test("increments only once while holding then increments again on next press", async ({
+    page,
+  }) => {
     await page.goto("/")
 
     const counter = page.locator(".jjugeul__counter")
