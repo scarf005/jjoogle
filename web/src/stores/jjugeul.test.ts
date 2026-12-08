@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from "vitest"
+import { beforeEach, describe, expect, it } from "vite-plus/test"
 import { defaultJjugeulStudentId, jjugeulStudents } from "../data/students.ts"
 import {
   consumeJjugeulPendingClicks,
@@ -28,10 +28,10 @@ import {
 } from "./jjugeul.ts"
 
 describe("jjugeul store", () => {
-  const aruId = jjugeulStudents.find((student) => student.legacyKey === "aru")
-    ?.id ?? 0
-  const mariId = jjugeulStudents.find((student) => student.legacyKey === "mari")
-    ?.id ?? 0
+  const aruId =
+    jjugeulStudents.find((student) => student.legacyKey === "aru")?.id ?? 0
+  const mariId =
+    jjugeulStudents.find((student) => student.legacyKey === "mari")?.id ?? 0
 
   beforeEach(() => {
     globalThis.localStorage.clear()
