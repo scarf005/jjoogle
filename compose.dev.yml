@@ -23,21 +23,20 @@ services:
       context: .
       dockerfile: ops/containers/Containerfile.web.dev
     working_dir: /app/web
-    command: deno task dev --host 0.0.0.0
+    command: sh -c "pnpm install --frozen-lockfile && pnpm dev --host 0.0.0.0"
     environment:
       API_ORIGIN: http://server:43127
-      DENO_DIR: /deno-dir
     depends_on:
       - server
     ports:
       - "5173:5173"
     volumes:
       - ./web:/app/web:z
-      - deno-dir:/deno-dir
+      - web-node-modules:/app/web/node_modules
 
 volumes:
   cargo-registry:
   cargo-git:
   cargo-target:
-  deno-dir:
+  web-node-modules:
   server-data:
